@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="BloodBridge" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      window.__pwaInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__pwaInstallPrompt = e;
+      });
+    </script>
+    <title>BloodBridge – Connecting Lives, Saving Lives</title>
+    <meta
+      name="description"
+      content="Connect with nearby verified blood donors, submit urgent hospital blood requests, and monitor regional blood availability insights."
+    />
+    <meta property="og:title" content="BloodBridge – Connecting Lives, Saving Lives" />
+    <meta
+      property="og:description"
+      content="Connect with nearby verified blood donors, submit urgent hospital blood requests, and monitor regional blood availability insights."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <style>
+      @keyframes bbInitBeat {
+        0%, 100% { transform: scale(1); }
+        18% { transform: scale(1.09); }
+        32% { transform: scale(0.98); }
+        46% { transform: scale(1.05); }
+      }
+      @keyframes bbInitRipple {
+        0% { transform: scale(0.7); opacity: 0.65; }
+        100% { transform: scale(2.2); opacity: 0; }
+      }
+      @keyframes bbInitEcg {
+        0% { stroke-dashoffset: 260; opacity: 0.35; }
+        55% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: -260; opacity: 0.35; }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-[#111827] antialiased selection:bg-[#E63946]/15 selection:text-[#E63946]">
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:system-ui,-apple-system,sans-serif;color:#ffffff;background:radial-gradient(circle at 50% 40%,rgba(230,57,70,0.22) 0%,#0B1120 62%,#060A14 100%);padding:24px;">
+        <div style="position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;">
+          <div style="position:absolute;inset:0;border-radius:9999px;border:2px solid rgba(230,57,70,0.5);animation:bbInitRipple 1.25s cubic-bezier(0.22,1,0.36,1) infinite;"></div>
+          <div style="width:66px;height:66px;border-radius:9999px;background:rgba(17,24,39,0.9);border:1px solid rgba(230,57,70,0.45);box-shadow:0 0 36px rgba(230,57,70,0.35);display:flex;align-items:center;justify-content:center;animation:bbInitBeat 1.2s cubic-bezier(0.22,1,0.36,1) infinite;">
+            <svg width="34" height="34" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M14 2.5C14 2.5 5.5 11.8 5.5 17.5C5.5 22.1944 9.30558 26 14 26C18.6944 26 22.5 22.1944 22.5 17.5C22.5 11.8 14 2.5 14 2.5Z" fill="#E63946"/>
+              <path d="M14 12.5V20.5M10 16.5H18" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:800;font-size:24px;letter-spacing:-0.03em;color:#ffffff;">BloodBridge</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:4px;letter-spacing:0.06em;text-transform:uppercase;">Connecting Lives · Saving Lives</div>
+        </div>
+        <svg width="190" height="30" viewBox="0 0 190 30" fill="none" aria-hidden="true">
+          <path d="M2 16H54L62 16L68 5L76 25L83 9L90 16H188" stroke="#E63946" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:260;stroke-dashoffset:260;animation:bbInitEcg 1.4s ease-in-out infinite;"/>
+        </svg>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Remix BloodBridge – Connecting Lives, Saving Lives",
+  "description": "Connect with nearby verified blood donors, submit urgent hospital blood requests, and monitor regional blood availability insights.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

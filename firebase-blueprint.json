@@ -1,0 +1,278 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account record synchronized on login.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "DonorPublic": {
+      "title": "DonorPublic",
+      "description": "Publicly searchable donor profile containing non-PII coarse location and availability status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "areaLabel": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "availabilityStatus": { "type": "string", "enum": ["Available", "Recently Donated", "Unavailable"] },
+        "lastDonationDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "verified": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "consentToContact": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "displayName",
+        "bloodGroup",
+        "state",
+        "city",
+        "areaLabel",
+        "availabilityStatus",
+        "lastDonationDate",
+        "verified",
+        "isSample",
+        "consentToContact",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DonorPrivate": {
+      "title": "DonorPrivate",
+      "description": "Protected donor PII isolated from public directory queries.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "mobileNumber": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "donationContactNumber": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "contactPreference": { "type": "string", "enum": ["whatsapp_and_call", "whatsapp_only", "call_only"] },
+        "age": { "type": "integer" },
+        "pincode": { "type": "string", "minLength": 3, "maxLength": 12 },
+        "consentToContact": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "fullName",
+        "email",
+        "mobileNumber",
+        "age",
+        "pincode",
+        "consentToContact",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EmergencyRequest": {
+      "title": "EmergencyRequest",
+      "description": "Hospital blood request submitted by patients, families, or medical coordinators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "patientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "requiredBloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        "hospitalName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "hospitalAddress": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "contactNumber": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "requiredUnits": { "type": "integer" },
+        "emergencyDescription": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["active", "fulfilled", "closed"] },
+        "verified": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "requesterUid",
+        "patientName",
+        "requiredBloodGroup",
+        "hospitalName",
+        "city",
+        "hospitalAddress",
+        "contactNumber",
+        "requiredUnits",
+        "emergencyDescription",
+        "status",
+        "verified",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactRequest": {
+      "title": "ContactRequest",
+      "description": "Consent-gated donor contact request connecting a requester with a registered donor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "donorOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "donorDisplayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "donorBloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "requesterName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "requesterEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "hospitalName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "urgency": { "type": "string", "enum": ["critical", "urgent", "planned"] },
+        "message": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined", "connected"] },
+        "sharedContact": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "donorId",
+        "donorOwnerUid",
+        "donorDisplayName",
+        "donorBloodGroup",
+        "requesterUid",
+        "requesterName",
+        "requesterEmail",
+        "hospitalName",
+        "city",
+        "urgency",
+        "message",
+        "status",
+        "sharedContact",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Support or partnership inquiry submitted from Contact Us page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["new", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "PublicStats": {
+      "title": "PublicStats",
+      "description": "Aggregate non-PII network counters for successful donor-patient connections.",
+      "type": "object",
+      "properties": {
+        "totalConnections": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["totalConnections", "updatedAt"]
+    },
+    "BloodCamp": {
+      "title": "BloodCamp",
+      "description": "Scheduled voluntary blood donation camps submitted by organizers or admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "organizerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "venue": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "campDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "timing": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "contactNumber": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["upcoming", "completed", "cancelled"] },
+        "verified": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "organizerUid",
+        "organizerName",
+        "title",
+        "city",
+        "venue",
+        "campDate",
+        "timing",
+        "contactNumber",
+        "status",
+        "verified",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stats/{statId}": {
+      "schema": { "$ref": "#/entities/PublicStats" },
+      "description": "Aggregate public connection counter."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user account metadata."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Explicit admin access control list."
+    },
+    "/donors_public/{donorId}": {
+      "schema": { "$ref": "#/entities/DonorPublic" },
+      "description": "Publicly searchable non-PII donor cards."
+    },
+    "/donors_private/{donorId}": {
+      "schema": { "$ref": "#/entities/DonorPrivate" },
+      "description": "Private donor contact PII accessible only to the donor and admins."
+    },
+    "/emergency_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/EmergencyRequest" },
+      "description": "Emergency blood requests for hospitals."
+    },
+    "/contact_requests/{contactId}": {
+      "schema": { "$ref": "#/entities/ContactRequest" },
+      "description": "Consent-gated donor contact exchange requests."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact Us inquiries."
+    },
+    "/blood_camps/{campId}": {
+      "schema": { "$ref": "#/entities/BloodCamp" },
+      "description": "Scheduled voluntary blood donation camps."
+    }
+  }
+}
