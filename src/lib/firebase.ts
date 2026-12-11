@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
+import fileConfig from 'virtual:firebase-applet-config';
 
 interface FirebaseAppletConfig {
   projectId: string;
@@ -11,22 +12,44 @@ interface FirebaseAppletConfig {
   storageBucket?: string;
 }
 
-const localConfigs = import.meta.glob('../../firebase-applet-config.json', { eager: true });
-const fileConfig = (
-  Object.values(localConfigs)[0] as { default?: FirebaseAppletConfig } | undefined
-)?.default;
+function cleanConfigValue(value: string | undefined): string {
+  if (!value) return '';
+  const trimmed = value.trim().replace(/^["']|["']$/g, '');
+  if (!trimmed || /^MY_[A-Z0-9_]+$/.test(trimmed) || trimmed.startsWith('MY_PROJECT')) {
+    return '';
+  }
+  return trimmed;
+}
 
 const firebaseConfig: FirebaseAppletConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || fileConfig?.apiKey || '',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || fileConfig?.authDomain || '',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || fileConfig?.projectId || '',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || fileConfig?.storageBucket || '',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || fileConfig?.appId || '',
+  apiKey: cleanConfigValue(import.meta.env.VITE_FIREBASE_API_KEY) || cleanConfigValue(fileConfig?.apiKey),
+  authDomain:
+    cleanConfigValue(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN) || cleanConfigValue(fileConfig?.authDomain),
+  projectId:
+    cleanConfigValue(import.meta.env.VITE_FIREBASE_PROJECT_ID) || cleanConfigValue(fileConfig?.projectId),
+  storageBucket:
+    cleanConfigValue(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET) || cleanConfigValue(fileConfig?.storageBucket),
+  appId: cleanConfigValue(import.meta.env.VITE_FIREBASE_APP_ID) || cleanConfigValue(fileConfig?.appId),
   firestoreDatabaseId:
-    import.meta.env.VITE_FIREBASE_DATABASE_ID || fileConfig?.firestoreDatabaseId || '(default)',
+    cleanConfigValue(import.meta.env.VITE_FIREBASE_DATABASE_ID) ||
+    cleanConfigValue(fileConfig?.firestoreDatabaseId) ||
+    '(default)',
 };
 
-const app = initializeApp(firebaseConfig);
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId
+);
+
+const app = initializeApp(
+  isFirebaseConfigured
+    ? firebaseConfig
+    : {
+        apiKey: 'unconfigured',
+        authDomain: 'unconfigured.firebaseapp.com',
+        projectId: 'unconfigured',
+        appId: 'unconfigured',
+      }
+);
 
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
 export const auth = getAuth(app);
@@ -86,6 +109,9 @@ export function handleFirestoreError(
 }
 
 export async function testConnection(): Promise<boolean> {
+  if (!isFirebaseConfigured) {
+    return false;
+  }
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
     return true;
@@ -97,4 +123,6 @@ export async function testConnection(): Promise<boolean> {
   }
 }
 
-testConnection();
+if (isFirebaseConfigured) {
+  testConnection();
+}

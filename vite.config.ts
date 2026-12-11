@@ -6,8 +6,30 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const virtualConfigId = 'virtual:firebase-applet-config';
+  const resolvedVirtualConfigId = `\0${virtualConfigId}`;
+
   return {
     plugins: [
+      {
+        name: 'firebase-applet-config-virtual',
+        resolveId(id: string) {
+          if (id === virtualConfigId) {
+            return resolvedVirtualConfigId;
+          }
+        },
+        load(id: string) {
+          if (id !== resolvedVirtualConfigId) {
+            return;
+          }
+          const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+          if (fs.existsSync(configPath)) {
+            const raw = fs.readFileSync(configPath, 'utf-8');
+            return `export default ${raw};`;
+          }
+          return 'export default {};';
+        },
+      },
       react(),
       tailwindcss(),
       VitePWA({

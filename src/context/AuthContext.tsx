@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { X, ShieldCheck, ArrowRight, Loader2 } from 'lucide-react';
-import { auth, googleAuthProvider } from '../lib/firebase';
+import { auth, googleAuthProvider, isFirebaseConfigured } from '../lib/firebase';
 import { syncUserProfile } from '../lib/firestoreService';
 import { UserProfile } from '../types/bloodbridge';
 
@@ -33,6 +33,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup'>('signin');
 
   useEffect(() => {
+    if (!isFirebaseConfigured) {
+      setAuthReady(true);
+      return;
+    }
+
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       if (firebaseUser) {
@@ -66,6 +71,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signInWithGoogle = async (): Promise<User | null> => {
+    if (!isFirebaseConfigured) {
+      setAuthError(
+        'Firebase client configuration is missing in this deployment. Add VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_STORAGE_BUCKET, VITE_FIREBASE_APP_ID, and VITE_FIREBASE_DATABASE_ID in your hosting environment variables and redeploy.'
+      );
+      return null;
+    }
+
     setAuthLoading(true);
     setAuthError(null);
     try {
@@ -79,11 +91,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (error: unknown) {
       const msg =
         error instanceof Error ? error.message : 'Unable to complete authentication.';
-      setAuthError(
-        msg.includes('popup-closed-by-user')
-          ? 'Sign-in window was closed before completion.'
-          : msg
-      );
+      if (msg.includes('popup-closed-by-user')) {
+        setAuthError('Sign-in window was closed before completion.');
+      } else if (msg.includes('auth/api-key-not-valid')) {
+        setAuthError(
+          'The Firebase API key configured for this build is missing or invalid. Verify VITE_FIREBASE_API_KEY (without extra quotes) in your deployment environment variables and check Google Cloud Console API key restrictions.'
+        );
+      } else {
+        setAuthError(msg);
+      }
       return null;
     } finally {
       setAuthLoading(false);
