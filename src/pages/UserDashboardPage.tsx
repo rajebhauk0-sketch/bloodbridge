@@ -138,7 +138,7 @@ export function UserDashboardPage({ onNavigate }: UserDashboardPageProps) {
 
   if (!user) {
     return (
-      <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-16 px-4 flex items-center justify-center">
+      <div className="bg-transparent min-h-[calc(100vh-4rem)] py-16 px-4 flex items-center justify-center">
         <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center">
           <h1 className="font-display text-2xl font-bold text-[#111827]">
             {isMr ? 'युजर डॅशबोर्ड' : 'User Dashboard'}
@@ -278,7 +278,7 @@ export function UserDashboardPage({ onNavigate }: UserDashboardPageProps) {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-10">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header Bar */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -287,7 +287,7 @@ export function UserDashboardPage({ onNavigate }: UserDashboardPageProps) {
               {isMr ? 'सदस्य कार्यक्षेत्र' : 'Member Workspace'}
             </p>
             <h1 className="font-display text-2xl font-bold text-[#111827] mt-0.5">
-              {userProfile?.displayName || user.displayName || (isMr ? 'BloodBridge सदस्य' : 'BloodBridge Member')}
+              {userProfile?.displayName || user.displayName || (isMr ? 'Sahyadri BloodLink सदस्य' : 'Sahyadri BloodLink Member')}
             </h1>
             <p className="text-xs text-slate-500 mt-1">{user.email}</p>
           </div>

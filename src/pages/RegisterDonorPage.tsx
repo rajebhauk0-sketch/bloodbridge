@@ -159,7 +159,7 @@ export function RegisterDonorPage({ onNavigate }: RegisterDonorPageProps) {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-10">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h1 className="font-display text-3xl font-bold text-[#111827] tracking-tight">
@@ -167,8 +167,8 @@ export function RegisterDonorPage({ onNavigate }: RegisterDonorPageProps) {
           </h1>
           <p className="mt-2 text-sm text-slate-600 max-w-2xl">
             {isMr
-              ? 'BloodBridge स्वयंसेवी रक्तदाता नेटवर्कमध्ये सहभागी व्हा. तुमचा मोबाईल नंबर, ईमेल आणि अचूक पिनकोड खाजगी ठेवले जातात आणि सार्वजनिकरीत्या दिसत नाहीत.'
-              : 'Join the voluntary BloodBridge donor network. Your mobile number, email, and exact pincode are stored privately and never displayed publicly.'}
+              ? 'Sahyadri BloodLink स्वयंसेवी रक्तदाता नेटवर्कमध्ये सहभागी व्हा. तुमचा मोबाईल नंबर, ईमेल आणि अचूक पिनकोड खाजगी ठेवले जातात आणि सार्वजनिकरीत्या दिसत नाहीत.'
+              : 'Join the voluntary Sahyadri BloodLink donor network. Your mobile number, email, and exact pincode are stored privately and never displayed publicly.'}
           </p>
         </div>
 

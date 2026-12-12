@@ -11,16 +11,16 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   const [driveImgFailed, setDriveImgFailed] = useState(false);
 
   return (
-    <div className="bg-white">
-      <section className="bg-[#F8FAFC] border-b border-slate-200 py-14">
+    <div className="bg-transparent">
+      <section className="bb-surface-mist border-b border-slate-200/80 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold text-[#E63946] mb-2">About BloodBridge</p>
+            <p className="text-xs font-semibold text-[#E63946] mb-2">About Sahyadri BloodLink</p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight">
               Connecting voluntary donors and hospital blood needs with clinical clarity.
             </h1>
             <p className="mt-4 text-base text-slate-600 leading-relaxed">
-              BloodBridge was built to close the critical gap between patients facing urgent blood
+              Sahyadri BloodLink was built to close the critical gap between patients facing urgent blood
               requirements and compassionate voluntary donors nearby—without compromising donor
               privacy or bypassing licensed medical protocols.
             </p>
@@ -62,7 +62,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-16 bb-surface-pearl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 order-2 lg:order-1">
             <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]">
@@ -87,7 +87,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               Our Operating Principles
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <Lock className="w-5 h-5 text-[#E63946] mb-2.5" />
                 <h3 className="font-display text-base font-bold text-[#111827]">
                   Zero Public Phone Exposure
@@ -97,7 +97,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   donor explicitly approves an incoming hospital request.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <ShieldCheck className="w-5 h-5 text-[#E63946] mb-2.5" />
                 <h3 className="font-display text-base font-bold text-[#111827]">
                   Verified Registrations
@@ -107,17 +107,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   reduce spam and protect families during critical moments.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <Stethoscope className="w-5 h-5 text-[#E63946] mb-2.5" />
                 <h3 className="font-display text-base font-bold text-[#111827]">
                   Clinical Confirmation Always
                 </h3>
                 <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                  BloodBridge facilitates introductions only. Qualified hospital blood bank teams
+                  Sahyadri BloodLink facilitates introductions only. Qualified hospital blood bank teams
                   confirm donor eligibility, screening, and cross-matching.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <HeartHandshake className="w-5 h-5 text-[#E63946] mb-2.5" />
                 <h3 className="font-display text-base font-bold text-[#111827]">
                   Voluntary, Non-Remunerated

@@ -73,7 +73,7 @@ export function buildHospitalDonorWhatsAppMessage({
 
     return [
       `नमस्कार ${donorName},`,
-      `BloodBridge कडून तातडीचा रक्तदान संदेश:`,
+      `Sahyadri BloodLink कडून तातडीचा रक्तदान संदेश:`,
       ``,
       `रक्तगट आवश्यकता: ${bloodGroup}`,
       `तातडीची पातळी: ${urgencyLabel}`,
@@ -95,7 +95,7 @@ export function buildHospitalDonorWhatsAppMessage({
 
   return [
     `Hello ${donorName},`,
-    `Urgent BloodBridge coordination request:`,
+    `Urgent Sahyadri BloodLink coordination request:`,
     ``,
     `Blood Group Needed: ${bloodGroup}`,
     `Urgency: ${urgencyLabel}`,

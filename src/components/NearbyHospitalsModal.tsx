@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Droplets,
   Building2,
@@ -30,8 +30,9 @@ import {
   reverseGeocodeCoords,
 } from '../lib/nearbyHospitals';
 import { useLanguage } from '../context/LanguageContext';
+import { lazyWithRetry } from '../lib/lazyRetry';
 
-const NearbyHospitalsMap = lazy(() =>
+const NearbyHospitalsMap = lazyWithRetry(() =>
   import('./NearbyHospitalsMap').then((m) => ({ default: m.NearbyHospitalsMap }))
 );
 

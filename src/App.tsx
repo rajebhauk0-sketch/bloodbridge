@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -6,6 +6,17 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
+import { FindDonorsPage } from './pages/FindDonorsPage';
+import { RegisterDonorPage } from './pages/RegisterDonorPage';
+import { EmergencyRequestPage } from './pages/EmergencyRequestPage';
+import { PredictorPage } from './pages/PredictorPage';
+import { UserDashboardPage } from './pages/UserDashboardPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { AboutPage } from './pages/AboutPage';
+import { BloodCampsPage } from './pages/BloodCampsPage';
+import { ContactPage } from './pages/ContactPage';
+import { FaqPage } from './pages/FaqPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { SplashScreen } from './components/SplashScreen';
 import { BloodCamp, BloodGroup, DonorPublic, EmergencyRequest, PageRoute } from './types/bloodbridge';
@@ -15,46 +26,6 @@ import {
   subscribePublicEmergencies,
   subscribePublicStats,
 } from './lib/firestoreService';
-
-const FindDonorsPage = lazy(() =>
-  import('./pages/FindDonorsPage').then((m) => ({ default: m.FindDonorsPage }))
-);
-const RegisterDonorPage = lazy(() =>
-  import('./pages/RegisterDonorPage').then((m) => ({ default: m.RegisterDonorPage }))
-);
-const EmergencyRequestPage = lazy(() =>
-  import('./pages/EmergencyRequestPage').then((m) => ({ default: m.EmergencyRequestPage }))
-);
-const PredictorPage = lazy(() =>
-  import('./pages/PredictorPage').then((m) => ({ default: m.PredictorPage }))
-);
-const UserDashboardPage = lazy(() =>
-  import('./pages/UserDashboardPage').then((m) => ({ default: m.UserDashboardPage }))
-);
-const AdminDashboardPage = lazy(() =>
-  import('./pages/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
-);
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
-);
-const BloodCampsPage = lazy(() =>
-  import('./pages/BloodCampsPage').then((m) => ({ default: m.BloodCampsPage }))
-);
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
-const FaqPage = lazy(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })));
-const PrivacyPolicyPage = lazy(() =>
-  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
-);
-
-function RouteLoadingFallback() {
-  return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-[#F8FAFC]">
-      <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-[#E63946] animate-spin" />
-    </div>
-  );
-}
 
 function BloodBridgeShell() {
   const [currentPage, setCurrentPage] = useState<PageRoute>('home');
@@ -203,7 +174,7 @@ function BloodBridgeShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111827]">
+    <div className="min-h-screen flex flex-col bb-canvas-bg text-[#111827]">
       <SplashScreen />
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       <main className="flex-1">
@@ -215,7 +186,7 @@ function BloodBridgeShell() {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Suspense fallback={<RouteLoadingFallback />}>{renderPage()}</Suspense>
+            {renderPage()}
           </motion.div>
         </AnimatePresence>
       </main>

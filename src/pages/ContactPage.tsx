@@ -46,13 +46,13 @@ export function ContactPage() {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-12">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-5 space-y-6">
           <div>
             <p className="text-xs font-semibold text-[#E63946] mb-2">Contact Us</p>
             <h1 className="font-display text-3xl font-bold text-[#111827] tracking-tight">
-              Reach the BloodBridge coordination team
+              Reach the Sahyadri BloodLink coordination team
             </h1>
             <p className="mt-3 text-sm text-slate-600 leading-relaxed">
               For hospital blood bank partnerships, campus donation drives, or donor verification
@@ -93,7 +93,7 @@ export function ContactPage() {
               <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" />
               <h2 className="font-display text-xl font-bold text-[#111827]">Message Received</h2>
               <p className="mt-2 text-sm text-slate-600">
-                Thank you for contacting BloodBridge. Our team reviews inquiries in the operations
+                Thank you for contacting Sahyadri BloodLink. Our team reviews inquiries in the operations
                 console.
               </p>
               <button

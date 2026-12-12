@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { HeartHandshake, Hospital } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { BrandLogo } from './BrandLogo';
 
 export function SplashScreen() {
   const { isMr } = useLanguage();
@@ -31,7 +32,7 @@ export function SplashScreen() {
   return (
     <div
       role="status"
-      aria-label="BloodBridge opening animation"
+      aria-label="Sahyadri BloodLink opening animation"
       onClick={() => setPhase('leaving')}
       className={`bb-splash-anim fixed inset-0 z-[80] flex flex-col items-center justify-center px-6 overflow-hidden select-none cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         phase === 'leaving'
@@ -100,18 +101,7 @@ export function SplashScreen() {
             <span className="absolute inset-0 rounded-full border-2 border-[#E63946]/60 animate-bb-ripple" />
             <span className="absolute inset-2 rounded-full border border-[#FCA5A5]/40 animate-bb-ripple-delay" />
             <div className="w-[70px] h-[70px] rounded-full bg-[#111827] border border-[#E63946]/60 shadow-[0_0_44px_rgba(230,57,70,0.5)] flex items-center justify-center animate-bb-drop-land">
-              <svg width="36" height="36" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <path
-                  d="M14 2.5C14 2.5 5.5 11.8 5.5 17.5C5.5 22.1944 9.30558 26 14 26C18.6944 26 22.5 22.1944 22.5 17.5C22.5 11.8 14 2.5 14 2.5Z"
-                  fill="#E63946"
-                />
-                <path
-                  d="M14 12.5V20.5M10 16.5H18"
-                  stroke="white"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <BrandLogo size={42} />
             </div>
           </div>
 
@@ -135,8 +125,8 @@ export function SplashScreen() {
             step >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
           }`}
         >
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white">
-            Blood<span className="text-[#E63946]">Bridge</span>
+          <h2 className="font-display italic font-bold text-3xl sm:text-4xl tracking-normal text-white">
+            Sahyadri <span className="text-[#E63946]">BloodLink</span>
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm font-medium tracking-widest uppercase text-slate-300">
             {isMr ? 'जीवन जोडणे · जीवन वाचवणे' : 'Connecting Lives · Saving Lives'}

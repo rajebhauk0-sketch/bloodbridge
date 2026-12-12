@@ -61,7 +61,7 @@ export function AdminDashboardPage() {
 
   if (!user) {
     return (
-      <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-16 px-4 flex items-center justify-center">
+      <div className="bg-transparent min-h-[calc(100vh-4rem)] py-16 px-4 flex items-center justify-center">
         <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center">
           <h1 className="font-display text-2xl font-bold text-[#111827]">Admin Console</h1>
           <p className="mt-2 text-sm text-slate-600">
@@ -82,7 +82,7 @@ export function AdminDashboardPage() {
 
   if (!isAdmin) {
     return (
-      <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-16 px-4 flex items-center justify-center">
+      <div className="bg-transparent min-h-[calc(100vh-4rem)] py-16 px-4 flex items-center justify-center">
         <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center">
           <h1 className="font-display text-xl font-bold text-[#111827]">
             Administrator Access Required
@@ -120,13 +120,13 @@ export function AdminDashboardPage() {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-10">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E63946]">
               <ShieldCheck className="w-4 h-4" />
-              BloodBridge Verification & Operations
+              Sahyadri BloodLink Verification & Operations
             </div>
             <h1 className="font-display text-2xl font-bold text-[#111827] mt-1">
               Admin Console

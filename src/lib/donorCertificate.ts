@@ -70,8 +70,8 @@ export function downloadDonorCertificate(donor: DonorPublic) {
   ctx.fill();
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 40px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('BloodBridge', 205, 136);
+  ctx.font = 'italic bold 40px "Playfair Display", serif';
+  ctx.fillText('Sahyadri BloodLink', 205, 136);
   ctx.font = '500 20px "DM Sans", sans-serif';
   ctx.fillStyle = '#CBD5E1';
   ctx.fillText('Connecting Lives, Saving Lives · Voluntary Donor Network', 205, 170);
@@ -128,8 +128,8 @@ export function downloadDonorCertificate(donor: DonorPublic) {
   // Footer signatures
   ctx.textAlign = 'left';
   ctx.fillStyle = '#111827';
-  ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('BloodBridge Healthcare Network', 120, 815);
+  ctx.font = 'bold 22px "DM Sans", sans-serif';
+  ctx.fillText('Sahyadri BloodLink Healthcare Network', 120, 815);
   ctx.fillStyle = '#64748B';
   ctx.font = '18px "DM Sans", sans-serif';
   ctx.fillText('By Atharv Sonwane And PW Team', 120, 848);
@@ -143,7 +143,7 @@ export function downloadDonorCertificate(donor: DonorPublic) {
   ctx.fillText('Thank you for helping save lives.', canvas.width - 120, 848);
 
   const link = document.createElement('a');
-  link.download = `BloodBridge-Certificate-${donor.displayName.replace(/[^a-z0-9]+/gi, '-')}.png`;
+  link.download = `Sahyadri-BloodLink-Certificate-${donor.displayName.replace(/[^a-z0-9]+/gi, '-')}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
 }
@@ -180,9 +180,9 @@ export function downloadDonorIdCard(donor: DonorPublic) {
   ctx.fill();
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
+  ctx.font = 'italic bold 34px "Playfair Display", serif';
   ctx.textAlign = 'left';
-  ctx.fillText('BloodBridge', 148, 88);
+  ctx.fillText('Sahyadri BloodLink', 148, 88);
   ctx.fillStyle = '#CBD5E1';
   ctx.font = '500 18px "DM Sans", sans-serif';
   ctx.fillText('VOLUNTARY BLOOD DONOR ID CARD', 148, 122);
@@ -279,7 +279,7 @@ export function downloadDonorIdCard(donor: DonorPublic) {
   ctx.fillText('108 / 104 EMERGENCY', 988, 612);
 
   const link = document.createElement('a');
-  link.download = `BloodBridge-ID-${donor.displayName.replace(/[^a-z0-9]+/gi, '-')}.png`;
+  link.download = `Sahyadri-BloodLink-ID-${donor.displayName.replace(/[^a-z0-9]+/gi, '-')}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
 }
@@ -302,8 +302,8 @@ export function downloadDonationReminderIcs(donor: DonorPublic, isMr = false) {
     value.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 
   const summary = isMr
-    ? `रक्तदान पात्रता दिवस (${donor.bloodGroup}) - BloodBridge`
-    : `Eligible to Donate Blood (${donor.bloodGroup}) - BloodBridge`;
+    ? `रक्तदान पात्रता दिवस (${donor.bloodGroup}) - Sahyadri BloodLink`
+    : `Eligible to Donate Blood (${donor.bloodGroup}) - Sahyadri BloodLink`;
 
   const description = isMr
     ? `नमस्कार ${donor.displayName}, तुमच्या मागील रक्तदानास (${donor.lastDonationDate}) ९० दिवस पूर्ण होत आहेत. आज तुम्ही जवळच्या ब्लड बँक किंवा हॉस्पिटलमध्ये सुरक्षितपणे रक्तदान करू शकता.`
@@ -314,7 +314,7 @@ export function downloadDonationReminderIcs(donor: DonorPublic, isMr = false) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//BloodBridge//Donor Eligibility Reminder//EN',
+    'PRODID:-//Sahyadri BloodLink//Donor Eligibility Reminder//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -338,7 +338,7 @@ export function downloadDonationReminderIcs(donor: DonorPublic, isMr = false) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `BloodBridge-Donation-Reminder-${targetDateStr}.ics`;
+  link.download = `Sahyadri-BloodLink-Donation-Reminder-${targetDateStr}.ics`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

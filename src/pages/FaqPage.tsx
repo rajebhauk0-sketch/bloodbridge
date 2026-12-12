@@ -3,12 +3,12 @@ import { ChevronDown } from 'lucide-react';
 
 const FAQ_ITEMS = [
   {
-    q: 'Are donor phone numbers visible publicly on BloodBridge?',
+    q: 'Are donor phone numbers visible publicly on Sahyadri BloodLink?',
     a: 'No. Donor phone numbers, email addresses, and exact pincodes are stored in an isolated private collection and are never returned in public search queries. Requesters send a structured hospital contact request, and contact details are shared only if the donor explicitly approves.',
   },
   {
     q: 'Does submitting an emergency request guarantee blood availability?',
-    a: 'No. Submitting an emergency request notifies the BloodBridge network and surfaces your hospital need, but it does not guarantee blood availability or donor response time. Always coordinate directly with licensed hospital blood banks and emergency medical services.',
+    a: 'No. Submitting an emergency request notifies the Sahyadri BloodLink network and surfaces your hospital need, but it does not guarantee blood availability or donor response time. Always coordinate directly with licensed hospital blood banks and emergency medical services.',
   },
   {
     q: 'Who confirms donor eligibility and blood compatibility?',
@@ -32,11 +32,11 @@ export function FaqPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-12">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-12">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold text-[#E63946] mb-2">Frequently Asked Questions</p>
         <h1 className="font-display text-3xl font-bold text-[#111827] tracking-tight">
-          Safety, privacy, and how BloodBridge works
+          Safety, privacy, and how Sahyadri BloodLink works
         </h1>
         <p className="mt-2 text-sm text-slate-600 mb-8">
           Clear answers on donor verification, consent-based contact sharing, and clinical

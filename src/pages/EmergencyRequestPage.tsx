@@ -76,9 +76,9 @@ export function EmergencyRequestPage({
   const buildSosMessage = (item: EmergencyRequest) => {
     const shareUrl = typeof window !== 'undefined' ? window.location.origin : '';
     if (isMr) {
-      return `🚨 *तातडीची रक्त गरज (SOS)* | BloodBridge\nरुग्ण: ${item.patientName}\nरक्तगट: *${item.requiredBloodGroup}* (${item.requiredUnits} युनिट)\nहॉस्पिटल: ${item.hospitalName}, ${item.city}\nपत्ता: ${item.hospitalAddress}\nसंपर्क: ${item.contactNumber}\nकृपया त्वरित मदत करा किंवा ही माहिती पुढे शेअर करा!${shareUrl ? `\n${shareUrl}` : ''}`;
+      return `🚨 *तातडीची रक्त गरज (SOS)* | Sahyadri BloodLink\nरुग्ण: ${item.patientName}\nरक्तगट: *${item.requiredBloodGroup}* (${item.requiredUnits} युनिट)\nहॉस्पिटल: ${item.hospitalName}, ${item.city}\nपत्ता: ${item.hospitalAddress}\nसंपर्क: ${item.contactNumber}\nकृपया त्वरित मदत करा किंवा ही माहिती पुढे शेअर करा!${shareUrl ? `\n${shareUrl}` : ''}`;
     }
-    return `🚨 *URGENT BLOOD SOS* | BloodBridge\nPatient: ${item.patientName}\nBlood Group: *${item.requiredBloodGroup}* (${item.requiredUnits} unit${item.requiredUnits > 1 ? 's' : ''})\nHospital: ${item.hospitalName}, ${item.city}\nAddress: ${item.hospitalAddress}\nContact: ${item.contactNumber}\nPlease share or reach out immediately!${shareUrl ? `\n${shareUrl}` : ''}`;
+    return `🚨 *URGENT BLOOD SOS* | Sahyadri BloodLink\nPatient: ${item.patientName}\nBlood Group: *${item.requiredBloodGroup}* (${item.requiredUnits} unit${item.requiredUnits > 1 ? 's' : ''})\nHospital: ${item.hospitalName}, ${item.city}\nAddress: ${item.hospitalAddress}\nContact: ${item.contactNumber}\nPlease share or reach out immediately!${shareUrl ? `\n${shareUrl}` : ''}`;
   };
 
   const handleCopyRequest = (item: EmergencyRequest) => {
@@ -169,7 +169,7 @@ export function EmergencyRequestPage({
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-10">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Red-Themed Emergency Alert Banner */}
         <div className="rounded-2xl bg-gradient-to-r from-[#E63946] to-[#B91C1C] text-white p-6 sm:p-8 mb-8">
@@ -184,8 +184,8 @@ export function EmergencyRequestPage({
               </h1>
               <p className="mt-2 text-sm text-red-50 leading-relaxed">
                 {isMr
-                  ? 'तातडीच्या रक्तासाठी हॉस्पिटलशी संबंधित विनंती नोंदवा. महत्त्वाचे: विनंती नोंदवल्याने BloodBridge नेटवर्कला सूचना मिळते, परंतु नेहमी अधिकृत ब्लड बँक व आपत्कालीन वैद्यकीय सेवेशी संपर्क सुरू ठेवा.'
-                  : 'Submit a hospital-anchored request for urgent blood units. Important: submitting a request alerts the BloodBridge network and does not guarantee immediate blood availability. Always coordinate simultaneously with licensed hospital blood banks and emergency medical services.'}
+                  ? 'तातडीच्या रक्तासाठी हॉस्पिटलशी संबंधित विनंती नोंदवा. महत्त्वाचे: विनंती नोंदवल्याने Sahyadri BloodLink नेटवर्कला सूचना मिळते, परंतु नेहमी अधिकृत ब्लड बँक व आपत्कालीन वैद्यकीय सेवेशी संपर्क सुरू ठेवा.'
+                  : 'Submit a hospital-anchored request for urgent blood units. Important: submitting a request alerts the Sahyadri BloodLink network and does not guarantee immediate blood availability. Always coordinate simultaneously with licensed hospital blood banks and emergency medical services.'}
               </p>
             </div>
 

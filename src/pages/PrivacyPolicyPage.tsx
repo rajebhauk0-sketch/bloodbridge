@@ -1,11 +1,11 @@
 export function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-12">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-12">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-6">
         <div>
           <p className="text-xs font-semibold text-[#E63946] mb-2">Privacy & Safety Policy</p>
           <h1 className="font-display text-3xl font-bold text-[#111827] tracking-tight">
-            BloodBridge Privacy Policy
+            Sahyadri BloodLink Privacy Policy
           </h1>
           <p className="mt-2 text-xs text-slate-500">Last updated: December 2026</p>
         </div>
@@ -15,7 +15,7 @@ export function PrivacyPolicyPage() {
             1. Split Storage & Private Contact Protection
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            BloodBridge isolates personal contact details (mobile numbers, email addresses, age,
+            Sahyadri BloodLink isolates personal contact details (mobile numbers, email addresses, age,
             and exact pincode) in protected private records readable only by the donor and
             authorized platform administrators. Public donor search displays only your chosen
             display name, blood group, state, city, broad neighborhood label, availability status,
@@ -40,7 +40,7 @@ export function PrivacyPolicyPage() {
             3. Coarse Location Boundaries
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            BloodBridge never collects or displays precise GPS coordinates or street-level home
+            Sahyadri BloodLink never collects or displays precise GPS coordinates or street-level home
             addresses of donors. Matching operates strictly at the city and broad neighborhood level.
           </p>
         </section>
@@ -50,7 +50,7 @@ export function PrivacyPolicyPage() {
             4. Medical & Emergency Disclaimers
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            BloodBridge is a voluntary donor coordination tool, not a healthcare provider or blood
+            Sahyadri BloodLink is a voluntary donor coordination tool, not a healthcare provider or blood
             bank. Donor medical eligibility, infectious disease screening, and blood group
             compatibility must always be verified by qualified medical professionals. Submitting an
             emergency request does not guarantee blood availability, and the AI availability

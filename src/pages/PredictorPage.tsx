@@ -181,7 +181,7 @@ export function PredictorPage({ donors, emergencies, onNavigate }: PredictorPage
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-10">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
           <div>
@@ -193,7 +193,7 @@ export function PredictorPage({ donors, emergencies, onNavigate }: PredictorPage
               Blood Availability Predictor
             </h1>
             <p className="mt-2 text-sm text-slate-600 max-w-2xl">
-              Analyzes registered BloodBridge donor availability and active hospital requests to
+              Analyzes registered Sahyadri BloodLink donor availability and active hospital requests to
               surface low-supply blood groups, high-demand cities, and smart search suggestions.
             </p>
           </div>

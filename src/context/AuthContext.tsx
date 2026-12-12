@@ -181,13 +181,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
             <h2 id="auth-modal-title" className="font-display text-2xl font-bold text-[#111827] tracking-tight">
               {authModalMode === 'signin'
-                ? 'Welcome back to BloodBridge'
-                : 'Join the BloodBridge network'}
+                ? 'Welcome back to Sahyadri BloodLink'
+                : 'Join the Sahyadri BloodLink network'}
             </h2>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
               {authModalMode === 'signin'
                 ? 'Sign in with your verified Google account to manage donor availability, approve contact requests, or coordinate urgent hospital needs.'
-                : 'Create your BloodBridge account in one step using Google verification. Your personal phone number is never shared publicly without your consent.'}
+                : 'Create your Sahyadri BloodLink account in one step using Google verification. Your personal phone number is never shared publicly without your consent.'}
             </p>
 
             {authError && (

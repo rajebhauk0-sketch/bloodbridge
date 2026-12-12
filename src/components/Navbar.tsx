@@ -4,6 +4,7 @@ import { PageRoute } from '../types/bloodbridge';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { PWAInstallButton } from './PWAInstallButton';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   currentPage: PageRoute;
@@ -29,38 +30,20 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <header className="sticky top-0 z-40 bg-gradient-to-r from-[#090E1A]/95 via-[#111827]/95 to-[#1D111A]/95 backdrop-blur-xl border-b border-white/10 text-white shadow-[0_10px_30px_-14px_rgba(0,0,0,0.6)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E63946] rounded-lg"
+          className="inline-flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E63946] rounded-lg"
         >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 28 28"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <path
-              d="M14 2.5C14 2.5 5.5 11.8 5.5 17.5C5.5 22.1944 9.30558 26 14 26C18.6944 26 22.5 22.1944 22.5 17.5C22.5 11.8 14 2.5 14 2.5Z"
-              fill="#E63946"
-            />
-            <path
-              d="M14 12.5V20.5M10 16.5H18"
-              stroke="white"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
+          <BrandLogo size={34} />
           <div className="flex flex-col leading-tight">
-            <span className="font-display text-lg font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 leading-none">
-              BloodBridge
+            <span className="font-[Georgia] italic text-[19px] sm:text-[21px] font-bold tracking-normal text-white whitespace-nowrap shrink-0 leading-none pr-0.5">
+              Sahyadri <span className="bg-gradient-to-r from-[#FF6B78] to-[#FCA5A5] bg-clip-text text-transparent">BloodLink</span>
             </span>
-            <span className="font-display text-[10px] font-semibold tracking-tight text-slate-600 whitespace-nowrap shrink-0 mt-0.5">
+            <span className="font-sans text-[10px] font-semibold tracking-[0.16em] text-slate-300 whitespace-nowrap shrink-0 mt-1">
               BY ATHARV AND TEAM
             </span>
           </div>
@@ -77,8 +60,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 onClick={() => handleNav(link.id)}
                 className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
                   active
-                    ? 'text-[#E63946] border-[#E63946]'
-                    : 'text-slate-600 border-transparent hover:text-[#111827] hover:border-slate-300'
+                    ? 'text-[#FF6B78] border-[#E63946]'
+                    : 'text-slate-300 border-transparent hover:text-white hover:border-white/30'
                 }`}
               >
                 {link.label}
@@ -90,13 +73,13 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         {/* Zone 3: Install App + Primary Action + Mobile Trigger */}
         <div className="flex items-center gap-2.5 shrink-0">
           <div className="hidden sm:block">
-            <PWAInstallButton compact />
+            <PWAInstallButton compact tone="dark" />
           </div>
           {user ? (
             <button
               type="button"
               onClick={() => handleNav(isAdmin && currentPage !== 'admin' ? 'dashboard' : 'dashboard')}
-              className="hidden md:inline-flex items-center px-4 py-2 rounded-xl bg-[#111827] text-white text-sm font-medium hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium hover:bg-white/20 transition-colors whitespace-nowrap shrink-0"
             >
               {isMr ? 'डॅशबोर्ड' : 'Dashboard'}
             </button>
@@ -104,7 +87,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => openAuthModal('signin')}
-              className="hidden md:inline-flex items-center px-4 py-2 rounded-xl bg-[#E63946] text-white text-sm font-semibold hover:bg-[#d32f3c] transition-colors whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center px-4 py-2 rounded-xl bg-[#E63946] text-white text-sm font-semibold hover:bg-[#d32f3c] shadow-[0_6px_18px_-6px_rgba(230,57,70,0.65)] transition-colors whitespace-nowrap shrink-0"
             >
               {isMr ? 'साइन इन' : 'Sign In'}
             </button>
@@ -114,7 +97,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
+            className="md:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 transition-colors"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -123,7 +106,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1">
+        <div className="md:hidden border-t border-white/10 bg-[#0F172A]/98 backdrop-blur-xl px-4 py-4 space-y-1 text-white">
           {navLinks.map((link) => (
             <button
               key={link.id}
@@ -131,20 +114,20 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               onClick={() => handleNav(link.id)}
               className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 currentPage === link.id
-                  ? 'bg-red-50 text-[#E63946]'
-                  : 'text-slate-700 hover:bg-slate-50'
+                  ? 'bg-[#E63946]/15 text-[#FF6B78]'
+                  : 'text-slate-200 hover:bg-white/10'
               }`}
             >
               {link.label}
             </button>
           ))}
-          <div className="pt-2 mt-2 border-t border-slate-100 flex flex-col gap-2">
+          <div className="pt-2 mt-2 border-t border-white/10 flex flex-col gap-2">
             {user ? (
               <>
                 <button
                   type="button"
                   onClick={() => handleNav('dashboard')}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#111827] text-white text-sm font-medium text-center"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white/12 border border-white/20 text-white text-sm font-medium text-center"
                 >
                   {isMr ? 'युजर डॅशबोर्ड' : 'User Dashboard'}
                 </button>
@@ -152,7 +135,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   <button
                     type="button"
                     onClick={() => handleNav('admin')}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-[#111827] text-sm font-medium text-center"
+                    className="w-full px-4 py-2.5 rounded-xl border border-white/20 text-slate-200 text-sm font-medium text-center"
                   >
                     {isMr ? 'अ‍ॅडमिन कन्सोल' : 'Admin Console'}
                   </button>
@@ -171,17 +154,17 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               </button>
             )}
             <div className="flex items-center justify-between pt-2">
-              <span className="text-xs text-slate-500">App / ॲप</span>
-              <PWAInstallButton compact />
+              <span className="text-xs text-slate-400">App / ॲप</span>
+              <PWAInstallButton compact tone="dark" />
             </div>
             <div className="flex items-center justify-between pt-2">
-              <span className="text-xs text-slate-500">Language / भाषा</span>
-              <div className="inline-flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200">
+              <span className="text-xs text-slate-400">Language / भाषा</span>
+              <div className="inline-flex items-center p-0.5 bg-slate-800 rounded-lg border border-slate-700">
                 <button
                   type="button"
                   onClick={() => setLang('en')}
                   className={`px-2.5 py-1 rounded-md text-xs font-semibold ${
-                    lang === 'en' ? 'bg-white text-[#111827] shadow-sm' : 'text-slate-600'
+                    lang === 'en' ? 'bg-white text-[#111827] shadow-sm' : 'text-slate-300'
                   }`}
                 >
                   English
@@ -190,7 +173,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   type="button"
                   onClick={() => setLang('mr')}
                   className={`px-2.5 py-1 rounded-md text-xs font-semibold ${
-                    lang === 'mr' ? 'bg-white text-[#111827] shadow-sm' : 'text-slate-600'
+                    lang === 'mr' ? 'bg-white text-[#111827] shadow-sm' : 'text-slate-300'
                   }`}
                 >
                   मराठी

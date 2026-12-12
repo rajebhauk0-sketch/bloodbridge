@@ -53,8 +53,8 @@ export function BloodScreeningWarningBanner({
         </p>
         <p className="leading-relaxed text-amber-900">
           {isMr
-            ? 'BloodBridge केवळ रक्तदात्यांशी संपर्क करून देणारे व्यासपीठ आहे — कोणत्याही दात्याचे रक्त HIV-मुक्त किंवा संसर्ग-मुक्त असल्याची वैद्यकीय हमी येथे दिली जात नाही. जर दात्याला HIV किंवा इतर आजार असतील तर धोका होऊ शकतो; त्यामुळे प्रत्येक हॉस्पिटल व ब्लड बँकेने रक्त घेण्यापूर्वी व वापरण्यापूर्वी HIV (1 & 2), Hepatitis B, Hepatitis C, Syphilis, Malaria आणि Cross-Matching तपासणी करणे कायदेशीररीत्या अनिवार्य आहे.'
-            : 'BloodBridge only coordinates voluntary contacts and does not medically certify any donor as HIV-free or infection-free. Hospitals and blood banks MUST perform mandatory laboratory screening for HIV (1 & 2), Hepatitis B, Hepatitis C, Syphilis, Malaria, and blood Cross-Matching before collecting or transfusing any unit.'}
+            ? 'Sahyadri BloodLink केवळ रक्तदात्यांशी संपर्क करून देणारे व्यासपीठ आहे — कोणत्याही दात्याचे रक्त HIV-मुक्त किंवा संसर्ग-मुक्त असल्याची वैद्यकीय हमी येथे दिली जात नाही. जर दात्याला HIV किंवा इतर आजार असतील तर धोका होऊ शकतो; त्यामुळे प्रत्येक हॉस्पिटल व ब्लड बँकेने रक्त घेण्यापूर्वी व वापरण्यापूर्वी HIV (1 & 2), Hepatitis B, Hepatitis C, Syphilis, Malaria आणि Cross-Matching तपासणी करणे कायदेशीररीत्या अनिवार्य आहे.'
+            : 'Sahyadri BloodLink only coordinates voluntary contacts and does not medically certify any donor as HIV-free or infection-free. Hospitals and blood banks MUST perform mandatory laboratory screening for HIV (1 & 2), Hepatitis B, Hepatitis C, Syphilis, Malaria, and blood Cross-Matching before collecting or transfusing any unit.'}
         </p>
       </div>
     </div>

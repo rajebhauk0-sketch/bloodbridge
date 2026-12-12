@@ -1,5 +1,6 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { isChunkLoadError } from '../lib/lazyRetry';
 
 interface Props {
   children: ReactNode;
@@ -24,7 +25,15 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('BloodBridge UI Error:', error, info);
+    console.error('Sahyadri BloodLink UI Error:', error, info);
+    if (isChunkLoadError(error) && typeof window !== 'undefined') {
+      const key = 'sahyadri_chunk_reload_at';
+      const last = Number(sessionStorage.getItem(key) || '0');
+      if (Date.now() - last > 10000) {
+        sessionStorage.setItem(key, String(Date.now()));
+        window.location.reload();
+      }
+    }
   }
 
   public render() {

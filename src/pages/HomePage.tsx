@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import {
   Activity,
   ArrowRight,
@@ -29,17 +29,18 @@ import { BloodCompatibilityExplorer } from '../components/BloodCompatibilityExpl
 import { EligibilityQuickCheck } from '../components/EligibilityQuickCheck';
 import { EmergencyHelplinesStrip } from '../components/EmergencyHelplinesStrip';
 import { useLanguage } from '../context/LanguageContext';
+import { lazyWithRetry } from '../lib/lazyRetry';
 
-const HeroBloodDrop3D = lazy(() =>
+const HeroBloodDrop3D = lazyWithRetry(() =>
   import('../components/HeroBloodDrop3D').then((m) => ({ default: m.HeroBloodDrop3D }))
 );
-const NearbyHospitalsModal = lazy(() =>
+const NearbyHospitalsModal = lazyWithRetry(() =>
   import('../components/NearbyHospitalsModal').then((m) => ({ default: m.NearbyHospitalsModal }))
 );
-const HealthGuideModal = lazy(() =>
+const HealthGuideModal = lazyWithRetry(() =>
   import('../components/HealthGuideModal').then((m) => ({ default: m.HealthGuideModal }))
 );
-const DonationCareGuideModal = lazy(() =>
+const DonationCareGuideModal = lazyWithRetry(() =>
   import('../components/DonationCareGuideModal').then((m) => ({ default: m.DonationCareGuideModal }))
 );
 
@@ -154,27 +155,27 @@ export function HomePage({
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-white border-b border-slate-200/80">
+      <section className="relative overflow-hidden bb-hero-bg text-white border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             {/* Left Copy Column */}
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                <p className="text-xs font-semibold tracking-wide text-[#E63946]">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <p className="text-xs font-semibold tracking-wide text-[#FCA5A5]">
                   {isMr
-                    ? 'BloodBridge · जीवन जोडणे, जीवन वाचवणे'
-                    : 'BloodBridge · Connecting Lives, Saving Lives'}
+                    ? 'Sahyadri BloodLink · जीवन जोडणे, जीवन वाचवणे'
+                    : 'Sahyadri BloodLink · Connecting Lives, Saving Lives'}
                 </p>
                 <div
-                  className="inline-flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200"
+                  className="inline-flex items-center p-1 bg-slate-900/90 rounded-xl border border-slate-700/80"
                   role="group"
                   aria-label="Website language"
                 >
                   <button
                     type="button"
                     onClick={() => setLang('en')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                      lang === 'en' ? 'bg-white text-[#111827] shadow-sm' : 'text-slate-600'
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      lang === 'en' ? 'bg-white text-[#111827] shadow-sm' : 'text-slate-300 hover:text-white'
                     }`}
                   >
                     English
@@ -182,8 +183,8 @@ export function HomePage({
                   <button
                     type="button"
                     onClick={() => setLang('mr')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                      lang === 'mr' ? 'bg-white text-[#111827] shadow-sm' : 'text-slate-600'
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      lang === 'mr' ? 'bg-white text-[#111827] shadow-sm' : 'text-slate-300 hover:text-white'
                     }`}
                   >
                     मराठी
@@ -191,22 +192,36 @@ export function HomePage({
                 </div>
               </div>
               <h1
-                className="[font-family:Georgia] text-[29px] font-extrabold text-[#111827] tracking-tight leading-[1.08]"
+                className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.06]"
                 style={{ textWrap: 'balance' }}
               >
-                {isMr ? 'रक्तदान करा, जीवन वाचवा.' : 'Donate Blood, Save Lives.'}
+                {isMr ? (
+                  <>
+                    रक्तदान करा,{' '}
+                    <span className="font-sans not-italic font-extrabold tracking-tight bg-gradient-to-r from-[#FF5C6C] via-[#FF8591] to-[#FFD1D6] bg-clip-text text-transparent underline decoration-[#E63946]/70 decoration-4 underline-offset-8">
+                      जीवन वाचवा.
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Donate Blood,{' '}
+                    <span className="font-sans not-italic font-extrabold tracking-tight bg-gradient-to-r from-[#FF5C6C] via-[#FF8591] to-[#FFD1D6] bg-clip-text text-transparent underline decoration-[#E63946]/70 decoration-4 underline-offset-8">
+                      Save Lives.
+                    </span>
+                  </>
+                )}
               </h1>
-              <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
                 {isMr
                   ? 'जवळचे रक्तदाते शोधा, १० किमी मधील सरकारी व खाजगी हॉस्पिटल्स पहा आणि गरजूंना तात्काळ मदत करा.'
-                  : 'Find nearby blood donors and connect with people in need. Every drop counts.'}
+                  : 'Find nearby verified blood donors, locate hospitals and blood banks within 10 km, and coordinate urgent help in seconds.'}
               </p>
 
-              <div className="mt-8 inline-flex flex-nowrap items-center gap-3 max-w-full overflow-x-auto pb-1">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onNavigate('find-donors')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#E63946] text-white text-sm font-semibold hover:bg-[#d32f3c] transition-colors shadow-sm whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#E63946] text-white text-sm font-semibold hover:bg-[#d32f3c] transition-all shadow-[0_12px_28px_-6px_rgba(230,57,70,0.55)] whitespace-nowrap shrink-0"
                 >
                   <Search className="w-4 h-4" />
                   {isMr ? 'रक्तदाता शोधा' : 'Find a Blood Donor'}
@@ -214,47 +229,47 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('register-donor')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-300 text-[#111827] text-sm font-semibold hover:border-[#111827] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-semibold hover:bg-white/15 hover:border-white/35 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <HeartHandshake className="w-4 h-4 text-[#E63946]" />
+                  <HeartHandshake className="w-4 h-4 text-[#FCA5A5]" />
                   {isMr ? 'रक्तदाता व्हा' : 'Become a Donor'}
                 </button>
                 <button
                   type="button"
                   onClick={() => openNearby('all')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#111827] text-white text-sm font-semibold hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-100 text-sm font-semibold hover:border-[#E63946] hover:text-white transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Building2 className="w-4 h-4 text-[#E63946]" />
+                  <Building2 className="w-4 h-4 text-[#FCA5A5]" />
                   {isMr ? 'जवळचे हॉस्पिटल (10 km)' : 'Near Your Hospital'}
                 </button>
                 <button
                   type="button"
                   onClick={() => openNearby('Blood Bank')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white border border-slate-300 text-[#111827] text-sm font-semibold hover:border-[#E63946] hover:text-[#E63946] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-100 text-sm font-semibold hover:border-[#E63946] hover:text-white transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Droplets className="w-4 h-4 text-[#E63946]" />
+                  <Droplets className="w-4 h-4 text-[#FCA5A5]" />
                   {isMr ? 'जवळचे ब्लड बँक्स (10 km)' : 'Near Blood Banks'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setHealthGuideOpen(true)}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white border border-slate-300 text-[#111827] text-sm font-semibold hover:border-[#E63946] hover:text-[#E63946] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-100 text-sm font-semibold hover:border-[#E63946] hover:text-white transition-colors whitespace-nowrap shrink-0"
                 >
-                  <HeartPulse className="w-4 h-4 text-[#E63946]" />
+                  <HeartPulse className="w-4 h-4 text-[#FCA5A5]" />
                   {isMr ? 'आजार उपचार व व्यायाम' : 'Disease Care & Exercises'}
                 </button>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600">
+              <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-300">
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#E63946] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#FCA5A5] shrink-0 mt-0.5" />
                   <span>
                     Privacy-protected directory: donor phone numbers are never publicly visible and
                     are shared only upon donor approval.
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Stethoscope className="w-4 h-4 text-[#111827] shrink-0 mt-0.5" />
+                  <Stethoscope className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" />
                   <span>
                     Medical screening and blood compatibility must always be confirmed by licensed
                     hospital professionals.
@@ -265,7 +280,7 @@ export function HomePage({
 
             {/* Right Visual Showcase: 3D Animated Blood Drop + Editorial Healthcare Illustration */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
-              <div className="sm:col-span-6 bg-[#111827] rounded-2xl border border-slate-800 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+              <div className="sm:col-span-6 bg-slate-900/75 backdrop-blur-md rounded-2xl border border-white/15 shadow-[0_24px_60px_-15px_rgba(230,57,70,0.32)] relative overflow-hidden flex flex-col justify-between min-h-[380px]">
                 <div className="px-5 pt-4 flex items-center justify-between gap-2 text-xs text-slate-300">
                   <span className="font-semibold text-white">
                     {isMr ? 'इंटरअ‍ॅक्टिव्ह 3D थेंब' : 'Interactive 3D Drop'}
@@ -287,7 +302,7 @@ export function HomePage({
                     <HeroDropPlaceholder />
                   )}
                 </div>
-                <div className="px-4 py-3.5 bg-slate-900 border-t border-slate-800 space-y-2.5">
+                <div className="px-4 py-3.5 bg-slate-950/80 border-t border-white/10 space-y-2.5">
                   <div className="grid grid-cols-4 gap-1.5">
                     {BLOOD_GROUPS.map((bg) => (
                       <button
@@ -325,7 +340,7 @@ export function HomePage({
               </div>
 
               <div className="sm:col-span-6 flex flex-col gap-4">
-                <div className="flex-1 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative min-h-[210px]">
+                <div className="flex-1 rounded-2xl overflow-hidden border border-white/15 bg-slate-900 relative min-h-[210px] shadow-lg">
                   {!heroImgFailed ? (
                     <img
                       src="/src/assets/images/hero_blood_donation_1796296944544.jpg"
@@ -337,9 +352,9 @@ export function HomePage({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-red-50 via-white to-slate-100 flex flex-col items-center justify-center p-6 text-center">
-                      <Activity className="w-8 h-8 text-[#E63946] mb-2" />
-                      <p className="text-sm font-semibold text-[#111827]">
+                    <div className="w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-rose-950 flex flex-col items-center justify-center p-6 text-center">
+                      <Activity className="w-8 h-8 text-[#FCA5A5] mb-2" />
+                      <p className="text-sm font-semibold text-white">
                         Community Blood Donation Network
                       </p>
                     </div>
@@ -347,23 +362,23 @@ export function HomePage({
                 </div>
 
                 {/* Urgent Need Card */}
-                <div className="bg-white/90 backdrop-blur-md border border-slate-200 rounded-2xl p-5">
+                <div className="bg-slate-900/80 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-white">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#E63946]">
+                    <span className="text-xs font-semibold text-[#FCA5A5]">
                       Urgent Hospital Need?
                     </span>
-                    <span className="font-mono text-xs text-slate-500 tabular-nums">
+                    <span className="font-mono text-xs text-slate-300 tabular-nums">
                       {activeEmergencies.length} active
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm font-semibold text-[#111827]">
+                  <p className="mt-1.5 text-sm font-semibold text-white">
                     Broadcast verified hospital blood requests to nearby eligible donors.
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-4">
                     <button
                       type="button"
                       onClick={() => onNavigate('emergency')}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] hover:text-[#E63946] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#FCA5A5] transition-colors"
                     >
                       Submit Emergency Request
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -371,7 +386,7 @@ export function HomePage({
                     <button
                       type="button"
                       onClick={() => openNearby('all')}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E63946] hover:underline transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FCA5A5] hover:underline transition-colors"
                     >
                       <Building2 className="w-3.5 h-3.5" />
                       Near Hospitals (10 km)
@@ -379,17 +394,17 @@ export function HomePage({
                     <button
                       type="button"
                       onClick={() => openNearby('Blood Bank')}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] hover:text-[#E63946] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-[#FCA5A5] transition-colors"
                     >
-                      <Droplets className="w-3.5 h-3.5 text-[#E63946]" />
+                      <Droplets className="w-3.5 h-3.5 text-[#FCA5A5]" />
                       {isMr ? 'जवळचे ब्लड बँक्स (10 km)' : 'Near Blood Banks (10 km)'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setDonationCareOpen(true)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] hover:text-[#E63946] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-[#FCA5A5] transition-colors"
                     >
-                      <HeartPulse className="w-3.5 h-3.5 text-[#E63946]" />
+                      <HeartPulse className="w-3.5 h-3.5 text-[#FCA5A5]" />
                       {isMr ? 'रक्तदान काळजी नियम' : 'Pre & Post Donation Care'}
                     </button>
                   </div>
@@ -401,13 +416,13 @@ export function HomePage({
       </section>
 
       {/* Live Statistics Strip */}
-      <section className="bg-white border-b border-slate-200/80" aria-label="Live network statistics">
+      <section className="bb-surface-pearl border-b border-slate-200/80" aria-label="Live network statistics">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-7">
             {stats.map((item) => (
               <div
                 key={item.label}
-                className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6"
+                className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.12)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgba(230,57,70,0.16)] transition-all"
               >
                 <p className="text-xs font-medium text-slate-500">{item.label}</p>
                 <div className="mt-2 text-3xl sm:text-4xl font-bold text-[#111827]">
@@ -428,7 +443,7 @@ export function HomePage({
       </section>
 
       {/* Quick Blood Group Search Grid */}
-      <section className="py-16 bg-[#F8FAFC]">
+      <section className="py-16 bb-surface-mist">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
@@ -460,10 +475,13 @@ export function HomePage({
                   key={bg}
                   type="button"
                   onClick={() => onNavigate('find-donors', bg)}
-                  className="bg-white border border-slate-200 rounded-2xl p-4 text-left hover:border-[#E63946] hover:shadow-sm transition-all group"
+                  className="bg-white border border-slate-200/90 rounded-2xl p-4 text-left shadow-[0_4px_14px_-6px_rgba(15,23,42,0.08)] hover:border-[#E63946] hover:bg-gradient-to-br hover:from-white hover:to-rose-50/70 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-10px_rgba(230,57,70,0.2)] transition-all group"
                 >
-                  <div className="font-mono text-xl font-bold text-[#E63946] group-hover:scale-105 transition-transform origin-left tabular-nums">
-                    {bg}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xl font-bold text-[#E63946] group-hover:scale-105 transition-transform origin-left tabular-nums">
+                      {bg}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#E63946] group-hover:translate-x-0.5 transition-all" />
                   </div>
                   <div className="mt-2 text-xs text-slate-500 font-mono tabular-nums">
                     {count} available
@@ -479,7 +497,7 @@ export function HomePage({
       <BloodCompatibilityExplorer donors={donors} onNavigate={onNavigate} />
 
       {/* Community Impact & 60-Second Eligibility Self-Check */}
-      <section className="py-16 bg-[#F8FAFC] border-t border-slate-200/80">
+      <section className="py-16 bb-surface-mist border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left: Editorial Community Photo + Live Emergency Spotlight */}
@@ -537,8 +555,8 @@ export function HomePage({
                       const shareUrl = typeof window !== 'undefined' ? window.location.origin : '';
                       const waText = encodeURIComponent(
                         isMr
-                          ? `🚨 *तातडीची रक्त गरज (SOS)* | BloodBridge\nरक्तगट: *${req.requiredBloodGroup}* (${req.requiredUnits} युनिट)\nरुग्ण: ${req.patientName}\nहॉस्पिटल: ${req.hospitalName}, ${req.city}\nसंपर्क: ${req.contactNumber}\nकृपया त्वरित मदत करा किंवा पुढे शेअर करा! ${shareUrl}`
-                          : `🚨 *URGENT BLOOD SOS* | BloodBridge\nBlood Group: *${req.requiredBloodGroup}* (${req.requiredUnits} unit${req.requiredUnits > 1 ? 's' : ''})\nPatient: ${req.patientName}\nHospital: ${req.hospitalName}, ${req.city}\nContact: ${req.contactNumber}\nPlease share or reach out immediately! ${shareUrl}`
+                          ? `🚨 *तातडीची रक्त गरज (SOS)* | Sahyadri BloodLink\nरक्तगट: *${req.requiredBloodGroup}* (${req.requiredUnits} युनिट)\nरुग्ण: ${req.patientName}\nहॉस्पिटल: ${req.hospitalName}, ${req.city}\nसंपर्क: ${req.contactNumber}\nकृपया त्वरित मदत करा किंवा पुढे शेअर करा! ${shareUrl}`
+                          : `🚨 *URGENT BLOOD SOS* | Sahyadri BloodLink\nBlood Group: *${req.requiredBloodGroup}* (${req.requiredUnits} unit${req.requiredUnits > 1 ? 's' : ''})\nPatient: ${req.patientName}\nHospital: ${req.hospitalName}, ${req.city}\nContact: ${req.contactNumber}\nPlease share or reach out immediately! ${shareUrl}`
                       );
                       return (
                         <div
@@ -662,7 +680,7 @@ export function HomePage({
       </section>
 
       {/* How BloodBridge Works — Asymmetric Editorial Layout */}
-      <section className="py-16 bg-white border-t border-slate-200/80">
+      <section className="py-16 bb-surface-pearl border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight">
@@ -674,7 +692,7 @@ export function HomePage({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-6 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-7 flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-white border border-slate-200/90 rounded-2xl p-7 flex flex-col justify-between shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
               <div>
                 <h3 className="font-display text-lg font-bold text-[#111827]">
                   01. Voluntary Registration & Verification
@@ -695,7 +713,7 @@ export function HomePage({
               </button>
             </div>
 
-            <div className="lg:col-span-3 bg-[#F8FAFC] border border-slate-200 rounded-2xl p-7 flex flex-col justify-between">
+            <div className="lg:col-span-3 bg-white border border-slate-200/90 rounded-2xl p-7 flex flex-col justify-between shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
               <div>
                 <h3 className="font-display text-lg font-bold text-[#111827]">
                   02. Smart Consent Request

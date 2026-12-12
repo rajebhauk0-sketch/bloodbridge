@@ -75,7 +75,7 @@ export function BloodCompatibilityExplorer({
   ).length;
 
   return (
-    <section className="py-16 bg-white border-t border-slate-200/80">
+    <section className="py-16 bb-surface-pearl border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>

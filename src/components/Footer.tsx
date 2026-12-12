@@ -2,6 +2,7 @@ import { PageRoute } from '../types/bloodbridge';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { PWAInstallButton } from './PWAInstallButton';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   onNavigate: (page: PageRoute) => void;
@@ -16,31 +17,13 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 28 28"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <path
-                  d="M14 2.5C14 2.5 5.5 11.8 5.5 17.5C5.5 22.1944 9.30558 26 14 26C18.6944 26 22.5 22.1944 22.5 17.5C22.5 11.8 14 2.5 14 2.5Z"
-                  fill="#E63946"
-                />
-                <path
-                  d="M14 12.5V20.5M10 16.5H18"
-                  stroke="white"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-              </svg>
+            <div className="flex items-center gap-3">
+              <BrandLogo size={34} />
               <div className="flex flex-col leading-tight">
-                <span className="font-display text-lg font-bold text-white tracking-tight leading-none">
-                  BloodBridge
+                <span className="font-display italic text-[21px] font-bold text-white tracking-normal leading-none pr-0.5">
+                  Sahyadri <span className="bg-gradient-to-r from-[#FF6B78] to-[#FCA5A5] bg-clip-text text-transparent">BloodLink</span>
                 </span>
-                <span className="font-display text-[11px] font-semibold text-slate-300 tracking-tight mt-1">
+                <span className="font-sans text-[11px] font-semibold tracking-[0.08em] text-slate-300 mt-1">
                   By Atharv Sonwane And PW Team
                 </span>
               </div>
@@ -214,9 +197,9 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} BloodBridge Healthcare Network. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Sahyadri BloodLink Healthcare Network. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <PWAInstallButton compact />
+            <PWAInstallButton compact tone="dark" />
             <div className="inline-flex items-center p-0.5 bg-slate-800 rounded-lg border border-slate-700">
               <button
                 type="button"

@@ -190,7 +190,7 @@ export function ContactDonorModal({ donor, onClose }: ContactDonorModalProps) {
     try {
       const id = await createContactRequest(
         user.uid,
-        userProfile?.displayName || user.displayName || 'BloodBridge Member',
+        userProfile?.displayName || user.displayName || 'Sahyadri BloodLink Member',
         user.email || 'member@bloodbridge.local',
         donor,
         {
@@ -524,7 +524,7 @@ export function ContactDonorModal({ donor, onClose }: ContactDonorModalProps) {
                   </strong>
                   {isMr
                     ? 'रक्तदात्याला HIV, Hepatitis B/C किंवा इतर संसर्ग असू शकतो याची तपासणी प्लॅटफॉर्म करत नाही. रुग्णाला रक्त देण्यापूर्वी परवानाधारक ब्लड बँकेत सर्व रक्त तपासण्या करणे बंधनकारक आहे.'
-                    : 'BloodBridge does not test donors for HIV or infections. Licensed hospital lab testing is mandatory before transfusion.'}
+                    : 'Sahyadri BloodLink does not test donors for HIV or infections. Licensed hospital lab testing is mandatory before transfusion.'}
                 </span>
               </div>
 

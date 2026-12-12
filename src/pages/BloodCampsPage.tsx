@@ -105,7 +105,7 @@ export function BloodCampsPage({ camps, loading, onNavigate }: BloodCampsPagePro
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-[calc(100vh-4rem)] py-10">
+    <div className="bg-transparent min-h-[calc(100vh-4rem)] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
@@ -359,8 +359,8 @@ export function BloodCampsPage({ camps, loading, onNavigate }: BloodCampsPagePro
                 {activeCamps.map((camp) => {
                   const waText = encodeURIComponent(
                     isMr
-                      ? `🩸 *रक्तदान शिबिर* | BloodBridge\n${camp.title}\nशहर: ${camp.city}\nतारीख: ${camp.campDate} (${camp.timing})\nठिकाण: ${camp.venue}\nसंपर्क: ${camp.contactNumber}`
-                      : `BLOOD DONATION CAMP | BloodBridge\n${camp.title}\nCity: ${camp.city}\nDate: ${camp.campDate} (${camp.timing})\nVenue: ${camp.venue}\nContact: ${camp.contactNumber}`
+                      ? `🩸 *रक्तदान शिबिर* | Sahyadri BloodLink\n${camp.title}\nशहर: ${camp.city}\nतारीख: ${camp.campDate} (${camp.timing})\nठिकाण: ${camp.venue}\nसंपर्क: ${camp.contactNumber}`
+                      : `BLOOD DONATION CAMP | Sahyadri BloodLink\n${camp.title}\nCity: ${camp.city}\nDate: ${camp.campDate} (${camp.timing})\nVenue: ${camp.venue}\nContact: ${camp.contactNumber}`
                   );
                   return (
                     <article

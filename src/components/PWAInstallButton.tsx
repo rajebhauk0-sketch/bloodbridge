@@ -5,9 +5,10 @@ import { useLanguage } from '../context/LanguageContext';
 
 interface PWAInstallButtonProps {
   compact?: boolean;
+  tone?: 'light' | 'dark';
 }
 
-export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
+export function PWAInstallButton({ compact = false, tone = 'light' }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, isInIframe, install } = usePWAInstall();
   const { isMr } = useLanguage();
   const [showGuide, setShowGuide] = useState(false);
@@ -24,18 +25,19 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
     setShowGuide(true);
   };
 
+  const buttonClass =
+    tone === 'dark'
+      ? compact
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/20 bg-white/10 text-xs font-semibold text-white hover:border-[#FF6B78] hover:bg-white/15 transition-colors whitespace-nowrap shrink-0'
+        : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/25 bg-white/10 text-xs font-semibold text-white hover:border-[#FF6B78] hover:bg-white/15 transition-colors whitespace-nowrap shrink-0'
+      : compact
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#111827] hover:border-[#E63946] hover:text-[#E63946] transition-colors whitespace-nowrap shrink-0'
+        : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-[#111827] hover:border-[#E63946] hover:text-[#E63946] transition-colors whitespace-nowrap shrink-0';
+
   return (
     <>
-      <button
-        type="button"
-        onClick={handleClick}
-        className={
-          compact
-            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#111827] hover:border-[#E63946] hover:text-[#E63946] transition-colors whitespace-nowrap shrink-0'
-            : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-[#111827] hover:border-[#E63946] hover:text-[#E63946] transition-colors whitespace-nowrap shrink-0'
-        }
-      >
-        <Download className="w-3.5 h-3.5 text-[#E63946]" />
+      <button type="button" onClick={handleClick} className={buttonClass}>
+        <Download className={`w-3.5 h-3.5 ${tone === 'dark' ? 'text-[#FCA5A5]' : 'text-[#E63946]'}`} />
         {isMr ? 'ॲप इन्स्टॉल करा' : 'Install App'}
       </button>
 
@@ -53,7 +55,7 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
               <div className="flex items-center gap-2">
                 <Smartphone className="w-5 h-5 text-[#E63946]" />
                 <h3 className="font-display text-lg font-bold text-[#111827]">
-                  {isMr ? 'थेट वेबसाइटवरून ॲप इन्स्टॉल करा' : 'Install BloodBridge App'}
+                  {isMr ? 'थेट वेबसाइटवरून ॲप इन्स्टॉल करा' : 'Install Sahyadri BloodLink App'}
                 </h3>
               </div>
               <button
@@ -106,13 +108,13 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
                   <>
                     १. ब्राउझरच्या अ‍ॅड्रेस बारमधील <strong>Install</strong> आयकॉन किंवा उजव्या कोपऱ्यातील <strong>⋮</strong> मेनूवर क्लिक करा.
                     <br />
-                    २. <strong>Install BloodBridge</strong> किंवा <strong>Add to Home Screen</strong> निवडा.
+                    २. <strong>Install Sahyadri BloodLink</strong> किंवा <strong>Add to Home Screen</strong> निवडा.
                   </>
                 ) : (
                   <>
                     1. Click the <strong>Install</strong> icon in your browser address bar (or open <strong>⋮</strong> menu).
                     <br />
-                    2. Tap <strong>Install BloodBridge</strong> / <strong>Add to Home Screen</strong>.
+                    2. Tap <strong>Install Sahyadri BloodLink</strong> / <strong>Add to Home Screen</strong>.
                   </>
                 )}
               </p>

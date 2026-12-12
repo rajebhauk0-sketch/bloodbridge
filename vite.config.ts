@@ -2,8 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'url';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
+
+const configDir = import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   const virtualConfigId = 'virtual:firebase-applet-config';
@@ -22,7 +25,7 @@ export default defineConfig(() => {
           if (id !== resolvedVirtualConfigId) {
             return;
           }
-          const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+          const configPath = path.resolve(configDir, 'firebase-applet-config.json');
           if (fs.existsSync(configPath)) {
             const raw = fs.readFileSync(configPath, 'utf-8');
             return `export default ${raw};`;
@@ -37,8 +40,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
           id: '/',
-          name: 'BloodBridge – Connecting Lives, Saving Lives',
-          short_name: 'BloodBridge',
+          name: 'Sahyadri BloodLink – Connecting Lives, Saving Lives',
+          short_name: 'Sahyadri BloodLink',
           description:
             'Find verified blood donors, 10 km nearby hospitals & blood banks, donation camps, and emergency helplines.',
           theme_color: '#111827',
@@ -119,8 +122,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(configDir, 'dist');
+          const srcAssets = path.resolve(configDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -129,6 +132,7 @@ export default defineConfig(() => {
       },
     ],
     build: {
+      chunkSizeWarningLimit: 700,
       rolldownOptions: {
         output: {
           manualChunks(id: string) {
@@ -136,8 +140,11 @@ export default defineConfig(() => {
               return 'vendor-react';
             }
             if (id.includes('node_modules/three')) return 'vendor-three';
+            if (id.includes('node_modules/@firebase/firestore') || id.includes('node_modules/firebase/firestore')) {
+              return 'vendor-firebase-firestore';
+            }
             if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) {
-              return 'vendor-firebase';
+              return 'vendor-firebase-core';
             }
             if (id.includes('node_modules/motion') || id.includes('node_modules/lucide-react')) {
               return 'vendor-ui';
@@ -148,7 +155,7 @@ export default defineConfig(() => {
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(configDir, '.'),
       },
     },
     server: {
