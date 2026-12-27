@@ -30,18 +30,12 @@ import { EligibilityQuickCheck } from '../components/EligibilityQuickCheck';
 import { EmergencyHelplinesStrip } from '../components/EmergencyHelplinesStrip';
 import { useLanguage } from '../context/LanguageContext';
 import { lazyWithRetry } from '../lib/lazyRetry';
+import { NearbyHospitalsModal } from '../components/NearbyHospitalsModal';
+import { HealthGuideModal } from '../components/HealthGuideModal';
+import { DonationCareGuideModal } from '../components/DonationCareGuideModal';
 
 const HeroBloodDrop3D = lazyWithRetry(() =>
   import('../components/HeroBloodDrop3D').then((m) => ({ default: m.HeroBloodDrop3D }))
-);
-const NearbyHospitalsModal = lazyWithRetry(() =>
-  import('../components/NearbyHospitalsModal').then((m) => ({ default: m.NearbyHospitalsModal }))
-);
-const HealthGuideModal = lazyWithRetry(() =>
-  import('../components/HealthGuideModal').then((m) => ({ default: m.HealthGuideModal }))
-);
-const DonationCareGuideModal = lazyWithRetry(() =>
-  import('../components/DonationCareGuideModal').then((m) => ({ default: m.DonationCareGuideModal }))
 );
 
 function HeroDropPlaceholder() {
@@ -757,31 +751,25 @@ export function HomePage({
       </section>
 
       {nearbyHospitalsOpen && (
-        <Suspense fallback={null}>
-          <NearbyHospitalsModal
-            open={nearbyHospitalsOpen}
-            onClose={() => setNearbyHospitalsOpen(false)}
-            initialFacilityFilter={nearbyFacilityFilter}
-          />
-        </Suspense>
+        <NearbyHospitalsModal
+          open={nearbyHospitalsOpen}
+          onClose={() => setNearbyHospitalsOpen(false)}
+          initialFacilityFilter={nearbyFacilityFilter}
+        />
       )}
       {healthGuideOpen && (
-        <Suspense fallback={null}>
-          <HealthGuideModal
-            open={healthGuideOpen}
-            onClose={() => setHealthGuideOpen(false)}
-            onOpenNearbyHospitals={() => openNearby('all')}
-          />
-        </Suspense>
+        <HealthGuideModal
+          open={healthGuideOpen}
+          onClose={() => setHealthGuideOpen(false)}
+          onOpenNearbyHospitals={() => openNearby('all')}
+        />
       )}
       {donationCareOpen && (
-        <Suspense fallback={null}>
-          <DonationCareGuideModal
-            open={donationCareOpen}
-            onClose={() => setDonationCareOpen(false)}
-            onRegisterClick={() => onNavigate('register-donor')}
-          />
-        </Suspense>
+        <DonationCareGuideModal
+          open={donationCareOpen}
+          onClose={() => setDonationCareOpen(false)}
+          onRegisterClick={() => onNavigate('register-donor')}
+        />
       )}
     </div>
   );

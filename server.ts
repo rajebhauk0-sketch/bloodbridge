@@ -100,7 +100,7 @@ app.post('/api/predictor/analyze', async (req, res) => {
     const totalDonors = typeof body.totalDonors === 'number' ? body.totalDonors : 0;
     const activeRequests = typeof body.activeRequests === 'number' ? body.activeRequests : 0;
 
-    const prompt = `Analyze this anonymized blood donation network dataset for BloodBridge and provide clear, practical operational insights.
+    const prompt = `Analyze this anonymized blood donation network dataset for Sahyadri BloodLink and provide clear, practical operational insights.
 Do NOT invent statistics or claim medical guarantees. Frame every insight as an estimated availability observation based solely on registered platform counts.
 
 Summary Totals:
@@ -136,7 +136,7 @@ Provide:
           config: {
             abortSignal: AbortSignal.timeout(candidate.timeoutMs),
             systemInstruction:
-              'You are a healthcare blood-network availability analyst for BloodBridge. Provide concise, sober, non-alarmist operational availability estimates based strictly on the supplied counts. Never claim medical certainty or guarantee blood availability.',
+              'You are a healthcare blood-network availability analyst for Sahyadri BloodLink. Provide concise, sober, non-alarmist operational availability estimates based strictly on the supplied counts. Never claim medical certainty or guarantee blood availability.',
             responseMimeType: 'application/json',
             responseSchema: {
               type: Type.OBJECT,
